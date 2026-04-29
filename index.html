@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>النموذج المطور - أ/ عبدالعزيز الفيفي</title>
+    </head>
+<body>
+    <div id="quiz-screen">...</div>
+    <div id="result-screen" class="hidden">...</div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBkCO7FDQXd09YDf843J4_AtvEFvzzt-R0",
+            authDomain: "aztlg-494c3.firebaseapp.com",
+            projectId: "aztlg-494c3",
+            storageBucket: "aztlg-494c3.firebasestorage.app",
+            messagingSenderId: "597051893949",
+            appId: "1:597051893949:web:de5554ac900317a92b2fd4",
+            measurementId: "G-YKJ1PTP9TH"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        // هذه الدالة ستستدعيها عند انتهاء الطالب
+        window.sendResultToCloud = async (studentName, score, quizId) => {
+            try {
+                await addDoc(collection(db, "student_results"), {
+                    name: studentName,
+                    score: score,
+                    quizId: quizId,
+                    date: new Date().toLocaleString('ar-SA')
+                });
+            } catch (e) { console.error("Error:", e); }
+        };
+    </script>
+
+    <script>
+        // داخل دالة نهاية الاختبار الأصلية لديك (endQuiz)، أضف هذا السطر:
+        function endQuiz() {
+            // ... كودك الحالي ...
+            
+            // أضف هذا السطر عند انتهاء الاختبار:
+            if (window.sendResultToCloud) {
+                window.sendResultToCloud(sName, scoreCount, "النموذج 5");
+            }
+        }
+    </script>
+</body>
+</html>
